@@ -10,6 +10,7 @@ All classes live in `pyp/pyp-loader.php` (namespace `Pyp`).
 | `license_file` | `PYP_LICENSE_FILE` | `pyp/license.php` | where the activation page stores the key |
 | `domain` | `PYP_DOMAIN` | `SERVER_NAME`, `HTTP_HOST`, hostname | domain reported to the license server |
 | `ip` | `PYP_IP` | `SERVER_ADDR`, resolved hostname | IP reported to the license server |
+| `path` | `PYP_PATH` | directory containing `pyp/` | installation path reported to the license server |
 | `cache_dir` | `PYP_CACHE_DIR` | system temp dir, per user | cache for signed grants |
 | `activation_url` | | derived from `DOCUMENT_ROOT` | URL of `activate.php` |
 | `allow_change` | | `false` (or `--allow-change`) | allow replacing an active license |
@@ -20,6 +21,7 @@ All classes live in `pyp/pyp-loader.php` (namespace `Pyp`).
 
 | Method | |
 |---|---|
+| `Loader::license(): ?array` | current license for your application: `valid`, `error`, `id`, `type`, `expires_at`, `support_until`, `updates_until`, `domains`, `ips`, `macs`, `paths` |
 | `Loader::read(string $path): string` | decrypt an encrypted data file |
 | `Loader::file(string $path)` / `Loader::dir(string $path)` | original path for a `pyp://` path |
 | `Loader::hostInfo(): array` | what the loader reports (`domain`, `hostname`, `ips`, `macs`) |
@@ -34,7 +36,8 @@ All classes live in `pyp/pyp-loader.php` (namespace `Pyp`).
 |---|---|---|
 | `missing` | no license key configured | yes |
 | `expired` | license expired | yes |
-| `unauthorized` | revoked, or not valid for this domain/IP/MAC | yes |
+| `unauthorized` | revoked, activated on another installation, or not valid for this domain/IP/MAC/path | yes |
+| `updates` | this version was built after the license's update period | yes |
 | `invalid` | unknown key, or the answer was not correctly signed | yes |
 | `unreachable` | license server not reachable and no usable cached grant | no (503) |
 | `key` | external key missing | no |

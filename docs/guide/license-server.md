@@ -37,8 +37,10 @@ Requires `pdo_sqlite` and `sodium`.
 1. **Projects → New project** (or import an existing `pyp.project.json` so files you already encoded keep working).
 2. Download `pyp.project.json` (password required) and encode with the license URL shown on the project page:
    `--server=https://licenses.example.com/api/v1/license`.
-3. **Licenses → New license**, send the key to the customer.
-4. Watch **Activity** for checks, refusals and the domains your software runs on.
+3. **Licenses → New license**: type, periods and restrictions; keep the **activation lock** on so the
+   license binds itself to the first installation. Send the key to the customer.
+4. Watch **Activity** for checks, refusals, domains and installation paths. After a server move,
+   use **Reset activation** on the license.
 
 ### Configuration
 

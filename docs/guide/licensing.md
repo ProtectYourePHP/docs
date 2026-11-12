@@ -4,8 +4,13 @@ A license belongs to one project and has a key like `PYP-7KQ2M-X9D4R-...` (125 r
 
 | Setting | Effect |
 |---|---|
+| Type | free text such as `regular`, `extended`, `premium` - your application can read it |
 | Expiry date | refused after this date (`expired`) |
+| Support until | informational end of support, readable by your application |
+| Updates until | versions **built** after this date do not run with this license (`updates`) |
+| Activation lock | lock to the first installation: domain, server IP, MAC, installation path |
 | Domains | `shop.example.com`, `*.example.com` (subdomains) |
+| Installation paths | `/var/www/vhosts/shop.ch/httpdocs` or `/srv/apps/*` (everything below) |
 | Server IPs | single addresses or CIDR ranges (`10.0.0.0/8`) |
 | MAC addresses | network card binding |
 | Cache time (`ttl`) | how long a successful check is cached, i.e. how long an installation runs offline |
@@ -15,6 +20,41 @@ A license belongs to one project and has a key like `PYP-7KQ2M-X9D4R-...` (125 r
 Empty restriction lists mean "no restriction". The server checks the restrictions before
 handing out the key share, and the loader checks them again on every request using the signed
 answer.
+
+## Activation lock
+
+With the activation lock (demo license server), a license binds itself to the installation that
+activates it first: the server stores the reported domain, server IPs, MAC addresses and
+installation path and refuses every other installation with *"This license is already activated
+on another installation"*. Choose per license which values are locked. Values an installation
+does not report (for example MAC addresses on hosting with `exec()` disabled and no
+[extension](./extension)) are simply not locked.
+
+When a customer moves to a new server, open the license and click **Reset activation** - the
+next installation that checks the license is locked to it.
+
+::: tip CLI scripts
+The first activation normally happens on the website. If a cron job may check the license first,
+set `PYP_DOMAIN` for it - otherwise the server's hostname is locked as the domain.
+:::
+
+## Update period
+
+Every encoded file contains its build time. When a license has *Updates until*, files built
+after that date refuse to run with error `updates`; older versions keep working. The customer is
+sent to the activation page and can enter a license with a longer update period.
+
+## Reading the license in your application
+
+```php
+$license = \Pyp\Loader::license();   // null when online licensing is not used
+if ($license && $license['type'] === 'premium') { /* enable premium features */ }
+if ($license && $license['support_until'] && strtotime($license['support_until']) > time()) {
+    // show the support contact
+}
+```
+
+Keys: `valid`, `error`, `id`, `type`, `expires_at`, `support_until`, `updates_until`, `domains`, `ips`, `macs`, `paths`.
 
 ## Business models
 

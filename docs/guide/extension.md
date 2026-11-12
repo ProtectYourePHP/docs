@@ -3,25 +3,75 @@
 `pyp` is an optional PHP extension. The loader works without it and uses it automatically when
 it is installed.
 
-## Install
+Supported: PHP 8.1 - 8.5, NTS and TS, Linux x86_64, macOS, Windows x64.
+Prebuilt files are attached to every [release](https://github.com/ProtectYourePHP/pyp-ext/releases).
+
+## Which build do I need?
+
+```bash
+php -v                                   # PHP version
+php -i | grep -E "Thread Safety|Compiler|PHP Extension Build"
+php -i | grep extension_dir              # where extensions go
+```
+
+`Thread Safety => disabled` means **nts**, `enabled` means **ts**. On Windows, PHP 8.1 - 8.3 use
+**vs16**, PHP 8.4+ **vs17** (also shown in `PHP Extension Build`, e.g. `API20250925,NTS,VS17`).
+
+## Install on Windows
+
+1. Download `php_pyp-0.1.0-<php>-<nts|ts>-<vs16|vs17>-x86_64.zip` from the release.
+2. Copy the DLL into `extension_dir` and rename it to **`php_pyp.dll`**:
+
+   ```powershell
+   Expand-Archive php_pyp-0.1.0-8.5-nts-vs17-x86_64.zip -DestinationPath pyp
+   Copy-Item pyp\php_pyp-0.1.0-8.5-nts-vs17-x86_64.dll C:\php\ext\php_pyp.dll
+   ```
+
+3. Add `extension=pyp` to `php.ini` and restart the web server / PHP-FPM / IIS app pool.
+
+## Install on Linux
+
+With [PIE](https://github.com/php/pie) - builds for your exact PHP:
 
 ```bash
 pie install protectyourephp/pyp-ext
 ```
 
-[PIE](https://github.com/php/pie) is the PHP Foundation's installer for extensions (the successor
-of PECL). It builds the extension on Linux/macOS, downloads a prebuilt DLL on Windows, and adds
-`extension=pyp` to `php.ini`.
+Or prebuilt (x86_64, glibc):
 
-From source:
+```bash
+tar -xzf php_pyp-0.1.0-8.4-nts-linux-x86_64.tar.gz
+sudo cp php_pyp-0.1.0-8.4-nts-linux-x86_64/pyp.so "$(php-config --extension-dir)/"
+echo "extension=pyp" | sudo tee /etc/php/8.4/mods-available/pyp.ini
+sudo phpenmod pyp && sudo systemctl reload php8.4-fpm     # Debian/Ubuntu
+```
+
+Or from source (Linux, macOS):
 
 ```bash
 git clone https://github.com/ProtectYourePHP/pyp-ext.git && cd pyp-ext
-phpize && ./configure --enable-pyp && make && make test TESTS=tests
-sudo make install   # then add extension=pyp to php.ini
+phpize && ./configure --enable-pyp && make && make test TESTS=tests NO_INTERACTION=1
+sudo make install          # then add extension=pyp to php.ini
 ```
 
-Supported: PHP 8.1 - 8.5, NTS and ZTS, Linux, macOS, Windows (x64).
+## Check that it works
+
+```bash
+php -m | grep pyp
+php -r 'print_r(pyp_ext_info()); print_r(pyp_macs());'
+# without changing php.ini:
+php -d extension=/full/path/to/php_pyp.dll -r 'var_dump(extension_loaded("pyp"));'
+```
+
+On the website, `phpinfo()` shows a section **PYP (ProtectYourePHP) support**. If it works on the
+command line but not on the website, the web server uses a different `php.ini`
+(see *Loaded Configuration File* in `phpinfo()`).
+
+| Error | Cause |
+|---|---|
+| `Unable to load dynamic library 'pyp'` | file missing in `extension_dir` or not named `php_pyp.dll` / `pyp.so` |
+| `Module compiled with module API=...` | build for another PHP version |
+| `... is not a valid Win32 application` | wrong architecture, or ts build on nts PHP (or vice versa) |
 
 ## What it does (0.1)
 
@@ -35,6 +85,10 @@ Supported: PHP 8.1 - 8.5, NTS and ZTS, Linux, macOS, Windows (x64).
 var_dump(pyp_ext_info());
 // ['version' => '0.1.0', 'loader_api' => 1, 'features' => ['macs' => true, 'compile_hook' => false]]
 ```
+
+**Using it with encoded applications needs no configuration.** The loader calls `pyp_macs()`
+automatically when the extension is loaded, so licenses bound to MAC addresses work even on servers
+where `exec()` is disabled.
 
 ## Roadmap
 

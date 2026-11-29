@@ -10,7 +10,7 @@ This walks through protecting an application end to end in about five minutes.
 ## 1. Install the encoder
 
 ```bash
-git clone https://github.com/ProtectYourePHP/ProtectYourePHP.git pyp
+git clone https://github.com/ProtectYourePHP/pyp-encoder.git pyp
 cd pyp
 php bin/pyp            # shows the help
 ```

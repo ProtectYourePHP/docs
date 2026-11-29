@@ -26,6 +26,7 @@ Pages are plain Markdown in [`docs/`](docs) and readable directly on GitHub:
 
 ## Related repositories
 
-* [ProtectYourePHP](https://github.com/ProtectYourePHP/ProtectYourePHP) - encoder, loader, CLI
+* [ProtectYourePHP](https://github.com/ProtectYourePHP/ProtectYourePHP) - overview of the system
+* [pyp-encoder](https://github.com/ProtectYourePHP/pyp-encoder) - encoder, loader, CLI
 * [pyp-license-server](https://github.com/ProtectYourePHP/pyp-license-server) - demo license server
 * [pyp-ext](https://github.com/ProtectYourePHP/pyp-ext) - native extension

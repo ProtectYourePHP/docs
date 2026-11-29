@@ -34,7 +34,7 @@ jobs:
           path: docs/.vitepress/dist
 
   deploy:
-    # GitHub Pages for private repositories needs a paid plan - deploy once the repository is public
+    # deploys to GitHub Pages (enable it with source "GitHub Actions"); skipped while the repository is private
     if: github.ref == 'refs/heads/main' && !github.event.repository.private
     needs: build
     runs-on: ubuntu-latest

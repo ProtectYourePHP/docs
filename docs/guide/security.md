@@ -36,4 +36,4 @@
 ## Reporting vulnerabilities
 
 Please report security issues privately via GitHub security advisories of the
-[main repository](https://github.com/ProtectYourePHP/ProtectYourePHP/security/advisories/new).
+[encoder repository](https://github.com/ProtectYourePHP/pyp-encoder/security/advisories/new).

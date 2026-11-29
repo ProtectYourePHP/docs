@@ -20,9 +20,10 @@
 
 | Component | Repository | PHP |
 |---|---|---|
-| Encoder, CLI, loader, reference endpoint | [ProtectYourePHP/ProtectYourePHP](https://github.com/ProtectYourePHP/ProtectYourePHP) | encoder 8.1 - 8.5, loader 7.4 - 8.5 |
+| Encoder, CLI, loader, reference endpoint | [ProtectYourePHP/pyp-encoder](https://github.com/ProtectYourePHP/pyp-encoder) | encoder 8.1 - 8.5, loader 7.4 - 8.5 |
 | Demo license server with admin UI | [ProtectYourePHP/pyp-license-server](https://github.com/ProtectYourePHP/pyp-license-server) | 8.1 - 8.5 |
 | Native extension `pyp` (optional) | [ProtectYourePHP/pyp-ext](https://github.com/ProtectYourePHP/pyp-ext) | 8.1 - 8.5 |
+| Desktop app (Windows) | [ProtectYourePHP/pyp-desktop](https://github.com/ProtectYourePHP/pyp-desktop) | bundles the encoder, needs PHP 8.1+ |
 | This documentation | [ProtectYourePHP/docs](https://github.com/ProtectYourePHP/docs) | |
 
 ## Compared with ionCube

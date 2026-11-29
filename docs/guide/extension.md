@@ -31,6 +31,28 @@ php -i | grep extension_dir              # where extensions go
 
 ## Install on Linux
 
+**Recommended: the installer script.** One command sets up (or updates) the extension for every PHP
+version on the server - Plesk, cPanel/CloudLinux, DirectAdmin, aaPanel, Debian/Ubuntu (also
+HestiaCP, ISPConfig, KeyHelp), Remi on RHEL/Alma/Rocky and plain servers:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ProtectYourePHP/pyp-ext/main/install.sh | sudo bash
+```
+
+It compiles the extension for each PHP 8.1+ (installing the compiler and the PHP development package
+after asking), falls back to the prebuilt build, enables it for the CLI **and** PHP-FPM (including
+Plesk's per-domain FPM pools), restarts the matching services and checks the result. Run it again to
+update. Options: `--list`, `--php=/path/to/php`, `--version=X.Y.Z`, `--force`, `--uninstall`, `--yes`,
+`--dry-run`, `--help`.
+
+::: tip Plesk
+Plesk has one PHP per version under `/opt/plesk/php/X.Y`. The CLI `php` is a different PHP than the
+one your domains use - the script covers all of them, so the extension is loaded no matter which PHP
+version a domain is switched to.
+:::
+
+The manual ways:
+
 With [PIE](https://github.com/php/pie) - builds for your exact PHP:
 
 ```bash

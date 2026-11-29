@@ -36,6 +36,13 @@ next installation that checks the license is locked to it.
 ::: tip CLI scripts
 The first activation normally happens on the website. If a cron job may check the license first,
 set `PYP_DOMAIN` for it - otherwise the server's hostname is locked as the domain.
+
+CLI runs (cron, artisan, workers) without `PYP_DOMAIN` have no domain. Licenses with the signed
+field `cli: false` (the default for new licenses, loader/server 1.6+) do not let such runs pass a
+domain restriction or activation lock - they must set `PYP_DOMAIN`. Licenses with `cli: true` or
+without the field skip the domain check for them, as before. On the reference endpoint use
+`pyp license:create --cli-without-domain` to allow it; the demo server has an *Allow CLI runs
+without a domain* checkbox on the license form (existing licenses stay allowed).
 :::
 
 ## Update period

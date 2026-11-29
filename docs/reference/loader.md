@@ -13,7 +13,8 @@ All classes live in `pyp/pyp-loader.php` (namespace `Pyp`).
 | `path` | `PYP_PATH` | directory containing `pyp/` | installation path reported to the license server |
 | `cache_dir` | `PYP_CACHE_DIR` | system temp dir, per user | cache for signed grants |
 | `activation_url` | | derived from `DOCUMENT_ROOT` | URL of `activate.php` |
-| `allow_change` | | `false` (or `--allow-change`) | allow replacing an active license |
+| `allow_change` | | `false` (or `--allow-change`) | allow replacing an active license (requires the activation token) |
+| `activation_token` | `PYP_ACTIVATION_TOKEN` | | at least 12 characters; if set, every activation on `activate.php` requires it. Replacing an active license, or one that only fails because the license server is unreachable, always requires it |
 | `throw` | | `false` | throw `LicenseException` instead of printing and exiting |
 | `on_error` | | | `callable(string $type, string $message)` called before handling an error |
 
@@ -51,5 +52,6 @@ PYP_LICENSE=PYP-XXXXX-...      # license key
 PYP_LICENSE_FILE=/etc/app/license.php
 PYP_DOMAIN=shop.example.com    # recommended for CLI scripts and behind proxies
 PYP_IP=203.0.113.5
+PYP_ACTIVATION_TOKEN=...       # protects activate.php (min. 12 characters)
 PYP_CACHE_DIR=/var/cache/pyp
 ```

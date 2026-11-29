@@ -52,7 +52,8 @@ HTTP 200, `application/json`:
     "domains": ["*.example.com"],
     "ips": ["10.0.0.0/8"],
     "macs": [],
-    "paths": ["/var/www/vhosts/shop.example.com/httpdocs"]
+    "paths": ["/var/www/vhosts/shop.example.com/httpdocs"],
+    "cli": false
   },
   "key": "base64( crypto_box_seal(keyShare, epk) )",
   "signature": "base64( Ed25519 detached signature over canonical(response without 'signature') )"
@@ -65,6 +66,7 @@ HTTP 200, `application/json`:
 | `message` | optional text shown to the end user instead of the encoder's default message |
 | `ttl` | seconds the loader may cache the key share (max 7 days) |
 | `license.*` | restrictions. The loader re-checks them locally (empty list = unrestricted); `domains` supports `*.example.com`, `ips` supports CIDR, `paths` matches the installation path exactly or with a trailing `/*` (everything below). A path restriction refuses loaders older than 1.2, which do not report `host.path` |
+| `license.cli` | optional bool (servers/loaders 1.6+). `false`: a CLI run without a domain (`host.sapi` = `cli`, empty `host.domain`) does **not** pass a `domains` restriction or a domain lock - cron jobs must set `PYP_DOMAIN`. `true` or absent: such runs skip the domain check (behaviour before 1.6) |
 | `license.type` | optional free text (`regular`, `extended`, `premium`, ...), informational |
 | `license.support_until` | optional ISO date, informational - applications read it with `\Pyp\Loader::license()` |
 | `license.updates_until` | optional ISO date. Loaders 1.2+ refuse files whose build time (`built` in the file header) is later (error `updates`) |

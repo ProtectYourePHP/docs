@@ -45,6 +45,7 @@ or use the environment variables:
     'cache_dir'      => '/var/cache/pyp',       // PYP_CACHE_DIR
     'activation_url' => '/pyp/activate.php',
     'allow_change'   => false,
+    'activation_token' => '...',                // PYP_ACTIVATION_TOKEN - min. 12 characters
     'throw'          => true,                   // throw \Pyp\LicenseException instead of exiting
     'on_error'       => fn (string $type, string $message) => error_log("PYP: $type"),
 ]);

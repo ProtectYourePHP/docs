@@ -19,8 +19,14 @@ the customer back to the page they wanted.
 
 * The activation page runs no protected code, so it cannot redirect to itself.
 * A key is only stored after the license server accepted it.
-* **An active license cannot be replaced** by visitors. Use `encode --allow-change` if
-  administrators should be able to switch keys through the page.
+* **An existing license cannot be replaced** by visitors. The first activation (no license stored)
+  and replacing a failing license (expired, revoked, not authorized) work without further setup.
+  Replacing an **active** license (`encode --allow-change`), or one that only fails because the
+  license server is unreachable, always requires the **activation token**; without it the page
+  shows a hint instead of the form.
+* **Activation token**: set env `PYP_ACTIVATION_TOKEN` (or
+  `Loader::configure(['activation_token' => '...'])`, at least 12 characters). Once set, every
+  activation on the page needs it.
 * CSRF protection (`SameSite=Strict` cookie + form token), CSP, `X-Frame-Options: DENY`, `no-store`.
 * `return` only accepts local paths - no open redirects.
 * 10 activation attempts per IP per 15 minutes.

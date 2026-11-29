@@ -50,7 +50,10 @@ Requires `pdo_sqlite` and `sodium`.
 | `PYP_APP_KEY` | `data/app.key` | base64, 32 bytes - encrypts project secrets. **Back it up with the database.** |
 | `PYP_APP_NAME` | `PYP License Server` | shown in the UI |
 | `PYP_RATE_LIMIT` | `120` | license API requests per IP and minute |
-| `PYP_TRUST_PROXY` | `0` | trust `X-Forwarded-For` / `X-Forwarded-Proto` |
+| `PYP_TRUST_PROXY` | `0` | number of reverse proxies in front (`1` = one); the client address is the N-th `X-Forwarded-For` entry from the right |
+| `PYP_BASE_URL` | from request | public URL, e.g. `https://licenses.example.com` |
+| `PYP_SESSION_IDLE` | `3600` | admin sign-out after this many idle seconds |
+| `PYP_REQUIRE_2FA` | `0` | `1` = every admin must set up two-factor authentication |
 | `PYP_ADMIN_EMAIL`, `PYP_ADMIN_PASSWORD` | | create the first admin without the web setup |
 
 ### Maintenance CLI
@@ -59,6 +62,7 @@ Requires `pdo_sqlite` and `sodium`.
 php bin/pyp-server init
 php bin/pyp-server user:create admin@example.com      # password from PYP_PASSWORD or prompt
 php bin/pyp-server user:password admin@example.com
+php bin/pyp-server user:2fa-reset admin@example.com   # lost authenticator and recovery codes
 php bin/pyp-server project:create "My Shop"
 php bin/pyp-server project:import pyp.project.json
 php bin/pyp-server project:export prj_0123456789ab
@@ -66,10 +70,18 @@ php bin/pyp-server project:export prj_0123456789ab
 
 ### Security
 
-* project secrets and signing keys encrypted at rest with the app key,
+* project secrets, signing keys, TOTP secrets and license keys encrypted at rest with the app key
+  (license keys are looked up by a keyed hash),
+* **two-factor authentication** (TOTP) with one-time recovery codes; `PYP_REQUIRE_2FA=1` makes it mandatory,
+* **sudo mode**: downloading a project file, deleting a license and changing 2FA need a password
+  confirmation within the last 15 minutes,
+* **audit log** of sign-ins, 2FA changes, project downloads and license changes (kept 365 days),
+* sessions with `HttpOnly`/`SameSite=Strict`, idle timeout and 12 h lifetime; login and API rate limits,
 * web setup requires a one-time token from the server's file system,
-* CSRF tokens, CSP, `X-Frame-Options`, `HttpOnly`/`SameSite` session cookies, login rate limit,
-* downloading a project file requires the admin password.
+* strict CSP, CSRF tokens plus `Origin` check, `X-Frame-Options`.
+
+Behind a reverse proxy set `PYP_TRUST_PROXY` to the number of proxies so rate limits use the real
+client address. The dashboard shows a security checklist.
 
 ## Reference endpoint
 

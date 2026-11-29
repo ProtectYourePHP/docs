@@ -52,7 +52,7 @@ Combine `--server` and `--external-key` for the strongest setup.
 | `--grace=SECONDS` | keep running this long past the cache time when the license server is down |
 | `--loader-dir=pyp` | where the loader directory is placed inside `--out` |
 | `--activation-url=URL` | URL of `activate.php` if it cannot be derived from the document root |
-| `--allow-change` | allow replacing an active license on the activation page |
+| `--allow-change` | allow replacing an active license on the activation page (needs the activation token, see [Activation page](./activation)) |
 
 ## Obfuscation
 
